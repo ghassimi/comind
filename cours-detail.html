@@ -1,0 +1,446 @@
+<!doctype html><html lang="fr">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CoMind - Détail du cours</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css"></head>
+    <body>
+<div class="app page">
+  <header class="header surface"><a class="brand" href="index.html"><img src="assets/comind-logo.png" alt="CoMind"></a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="cours.html" class="nav-link active">Cours</a>
+      <a href="diagnostic.html" class="nav-link">Diagnostic</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="aide.html" class="nav-link">Aide</a>
+    </nav><div class="actions">
+      <a class="btn ghost" href="auth.html">Se connecter</a>
+      <a class="btn primary" href="profil.html">Mon profil</a>
+    </div></header>
+  
+  <main class="surface course-detail-container">
+    <div id="courseContent"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="CoMind" class="footer-logo">
+        <p>Plateforme d'e-learning où l'apprenant n'est jamais seul.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#">Diagnostic IA</a></li>
+          <li><a href="#">Catalogue</a></li>
+          <li><a href="#">Pour les pros</a></li>
+          <li><a href="#">Tarifs</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Formateurs</h4>
+        <ul>
+          <li><a href="#">Devenir formateur</a></li>
+          <li><a href="#">Conditions</a></li>
+          <li><a href="#">Studio de cours</a></li>
+          <li><a href="#">Ressources</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Aide</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Glossaire</a></li>
+          <li><a href="#">Aide</a></li>
+          <li><a href="#">Statut</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="#">À propos</a></li>
+          <li><a href="#">Carrières</a></li>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Co-Mind — PFE Chaimaa · ENSAD</p>
+      <p>version 1.0.0 — beta</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+// Base de données des cours (même que cours.html)
+const coursesDatabase = [
+  {
+    id: 1,
+    title: "React 19 — composants serveur et streaming",
+    instructor: "Léa Vasseur",
+    category: "programmation",
+    level: "intermediaire",
+    duration: 12,
+    rating: 4.8,
+    learners: 1284,
+    description: "Maîtrisez les nouveautés de React 19 avec les Server Components et le streaming. Apprenez à construire des applications performantes et scalables.",
+    icon: "bi-code-square",
+    modules: ["Bases de React 19", "Server Components", "Streaming SSR", "Optimisation performance", "Patterns avancés"],
+    prerequisites: "Connaissances en JavaScript ES6+ et React 18",
+    enrolled: false,
+    reviews: [
+      { author: "Marie D.", rating: 5, text: "Excellent cours ! Les concepts sont bien expliqués et les exemples pratiques." },
+      { author: "Thomas L.", rating: 4, text: "Très bon cours, un peu rapide sur certaines parties." }
+    ]
+  },
+  {
+    id: 2,
+    title: "Construire un RAG en production avec OpenAI",
+    instructor: "Yassine Berrada",
+    category: "ia",
+    level: "avance",
+    duration: 8,
+    rating: 4.9,
+    learners: 892,
+    description: "Apprenez à construire un Retrieval-Augmented Generation (RAG) robuste et déployable en production avec les API OpenAI.",
+    icon: "bi-robot",
+    modules: ["Concepts RAG", "Vector databases", "Embeddings", "Intégration OpenAI", "Déploiement production"],
+    prerequisites: "Python avancé, bases de ML, API REST",
+    enrolled: false,
+    reviews: [
+      { author: "Alex K.", rating: 5, text: "Parfait pour passer en production ! Les exemples sont concrets." },
+      { author: "Sophie R.", rating: 5, text: "Merci pour ce cours détaillé sur les RAG." }
+    ]
+  },
+  {
+    id: 3,
+    title: "Anglais professionnel — réunions et négociation",
+    instructor: "Sarah Mitchell",
+    category: "langues",
+    level: "intermediaire",
+    duration: 16,
+    rating: 4.7,
+    learners: 2106,
+    description: "Développez vos compétences en anglais professionnel pour mener des réunions, négocier et communiquer efficacement en contexte d'affaires.",
+    icon: "bi-globe",
+    modules: ["Vocabulaire professionnel", "Réunions efficaces", "Négociation", "Email professionnel", "Présentation"],
+    prerequisites: "Anglais intermédiaire (B1)",
+    enrolled: false,
+    reviews: [
+      { author: "Jean P.", rating: 4, text: "Bon cours, vraiment utile pour le travail." },
+      { author: "Claire M.", rating: 5, text: "J'ai gagné en confiance dans mes réunions en anglais." }
+    ]
+  },
+  {
+    id: 4,
+    title: "SQL pour les analystes — du SELECT au CTE",
+    instructor: "Mohamed Lahlou",
+    category: "data",
+    level: "debutant",
+    duration: 10,
+    rating: 4.8,
+    learners: 1567,
+    description: "Maîtrisez SQL des bases jusqu'aux requêtes complexes avec les Common Table Expressions. Idéal pour les analystes en données.",
+    icon: "bi-bar-chart-fill",
+    modules: ["Bases SQL", "JOIN complexes", "Agrégations", "Window functions", "CTE et récursion"],
+    prerequisites: "Aucun",
+    enrolled: false,
+    reviews: [
+      { author: "Pierre D.", rating: 5, text: "Explication progressive et claire. Parfait pour débuter." },
+      { author: "Emma T.", rating: 4, text: "Bon cours, les exercices pratiques m'ont beaucoup aidée." }
+    ]
+  },
+  {
+    id: 5,
+    title: "Next.js 15 — Full-stack moderne",
+    instructor: "Léa Vasseur",
+    category: "programmation",
+    level: "avance",
+    duration: 20,
+    rating: 4.9,
+    learners: 3421,
+    description: "Construisez des applications full-stack modernes avec Next.js 15, App Router, et Server Actions. Déploiement sur Vercel inclus.",
+    icon: "bi-code-square",
+    modules: ["App Router", "Server Components", "Server Actions", "Database intégration", "Déploiement"],
+    prerequisites: "React avancé, JavaScript modern, bases backend",
+    enrolled: false,
+    reviews: [
+      { author: "Lucas B.", rating: 5, text: "The best Next.js course I've found. Highly recommend!" },
+      { author: "Nina S.", rating: 5, text: "Superbe approche full-stack et très à jour." }
+    ]
+  },
+  {
+    id: 6,
+    title: "UX/UI Design — principes et outils",
+    instructor: "Clara Fontaine",
+    category: "design",
+    level: "debutant",
+    duration: 14,
+    rating: 4.6,
+    learners: 2341,
+    description: "Apprenez les principes fondamentaux du design UX/UI et maîtrisez les outils comme Figma. De la conception au prototype.",
+    icon: "bi-palette",
+    modules: ["Principes UX", "Design systems", "Figma", "Prototypage", "Tests utilisateurs"],
+    prerequisites: "Aucun",
+    enrolled: false,
+    reviews: [
+      { author: "Nadia H.", rating: 4, text: "Très bon introduction au design pour les débutants." },
+      { author: "Victor L.", rating: 5, text: "Les modules Figma sont excellents." }
+    ]
+  },
+  {
+    id: 7,
+    title: "Python pour la data science",
+    instructor: "Ahmed Hassan",
+    category: "data",
+    level: "intermediaire",
+    duration: 15,
+    rating: 4.7,
+    learners: 1892,
+    description: "Maîtrisez Python pour la science des données avec pandas, numpy, matplotlib et scikit-learn.",
+    icon: "bi-bar-chart-fill",
+    modules: ["Pandas & NumPy", "Visualisation", "Analyse EDA", "ML basics", "Projets pratiques"],
+    prerequisites: "Python débutant",
+    enrolled: false,
+    reviews: []
+  },
+  {
+    id: 8,
+    title: "Prompt engineering avancé",
+    instructor: "Yassine Berrada",
+    category: "ia",
+    level: "intermediaire",
+    duration: 6,
+    rating: 4.8,
+    learners: 1256,
+    description: "Maîtrisez l'art du prompt engineering pour optimiser vos interactions avec les LLM. Techniques avancées et best practices.",
+    icon: "bi-robot",
+    modules: ["Fondamentaux prompts", "Techniques avancées", "Few-shot learning", "Chain-of-thought", "Applications pratiques"],
+    prerequisites: "Bases de l'IA et des LLM",
+    enrolled: false,
+    reviews: []
+  },
+  {
+    id: 9,
+    title: "Allemand pour les développeurs",
+    instructor: "Klaus Weber",
+    category: "langues",
+    level: "debutant",
+    duration: 12,
+    rating: 4.5,
+    learners: 456,
+    description: "Apprenez l'allemand spécifiquement pour les développeurs et les professionnels IT. Vocabulaire technique et communication.",
+    icon: "bi-globe",
+    modules: ["Bases de l'allemand", "Vocabulaire IT", "Documentation technique", "Réunions", "Culture tech"],
+    prerequisites: "Aucun",
+    enrolled: false,
+    reviews: []
+  },
+  {
+    id: 10,
+    title: "TypeScript masterclass",
+    instructor: "Léa Vasseur",
+    category: "programmation",
+    level: "intermediaire",
+    duration: 18,
+    rating: 4.9,
+    learners: 2876,
+    description: "Devenez expert en TypeScript. Des types basiques aux patterns avancés pour du code type-safe et maintenable.",
+    icon: "bi-code-square",
+    modules: ["Types basics", "Génériques", "Decorators", "Modules avancés", "Patterns TypeScript"],
+    prerequisites: "JavaScript avancé",
+    enrolled: false,
+    reviews: []
+  },
+  {
+    id: 11,
+    title: "Machine Learning — fondamentaux",
+    instructor: "Ahmed Hassan",
+    category: "ia",
+    level: "debutant",
+    duration: 11,
+    rating: 4.7,
+    learners: 1743,
+    description: "Comprenez les fondamentaux du machine learning. Théorie et pratique avec scikit-learn et TensorFlow.",
+    icon: "bi-robot",
+    modules: ["Concepts ML", "Supervision vs non-supervision", "Régression & classification", "Validation", "Projets"],
+    prerequisites: "Python de base, maths élémentaires",
+    enrolled: false,
+    reviews: []
+  },
+  {
+    id: 12,
+    title: "Japonais pour voyageurs et expats",
+    instructor: "Yuki Tanaka",
+    category: "langues",
+    level: "debutant",
+    duration: 20,
+    rating: 4.6,
+    learners: 987,
+    description: "Apprenez le japonais de manière progressive. Parfait pour les voyages et la vie quotidienne au Japon.",
+    icon: "bi-globe",
+    modules: ["Hiragana & Katakana", "Kanji essentiels", "Grammaire basique", "Expressions du quotidien", "Culture"],
+    prerequisites: "Aucun",
+    enrolled: false,
+    reviews: []
+  }
+];
+
+// Récupérer l'ID du cours depuis l'URL
+function getCoursIdFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  return parseInt(params.get('id')) || 1;
+}
+
+// Formater les nombres
+function formatNumber(num) {
+  return num.toLocaleString('fr-FR');
+}
+
+// Obtenir le cours
+function getCourse(id) {
+  return coursesDatabase.find(course => course.id === id);
+}
+
+// Créer le contenu du détail du cours
+function createCourseDetailContent(course) {
+  const levelText = course.level === 'debutant' ? 'Débutant' : 
+                   course.level === 'intermediaire' ? 'Intermédiaire' : 'Avancé';
+  
+  const enrollmentStatus = course.enrolled ? 'Continuer le cours' : "S'inscrire";
+  const buttonClass = course.enrolled ? 'btn primary' : 'btn primary';
+  
+  let reviewsHTML = '';
+  if (course.reviews && course.reviews.length > 0) {
+    reviewsHTML = `
+      <div class="reviews-section">
+        <h3>Avis des apprenants</h3>
+        <div class="reviews-list">
+          ${course.reviews.map(review => `
+            <div class="review-item">
+              <div class="review-header">
+                <div>
+                  <p class="review-author"><strong>${review.author}</strong></p>
+                  <div class="review-rating">
+                    ${Array.from({length: 5}, (_, i) => `
+                      <i class="bi ${i < review.rating ? 'bi-star-fill' : 'bi-star'}"></i>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+              <p class="review-text">"${review.text}"</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="course-detail-header">
+      <a href="cours.html" class="back-link">
+        <i class="bi bi-arrow-left"></i> Retour aux cours
+      </a>
+      
+      <div class="detail-hero">
+        <div class="detail-icon-large">
+          <i class="bi ${course.icon}"></i>
+        </div>
+        <div class="detail-title-section">
+          <span class="detail-category">${course.category.charAt(0).toUpperCase() + course.category.slice(1)}</span>
+          <h1>${course.title}</h1>
+          <p class="detail-instructor">par <strong>${course.instructor}</strong></p>
+          <div class="detail-meta">
+            <span class="detail-rating">
+              <i class="bi bi-star-fill"></i> ${course.rating} 
+              <span class="detail-learners">(${formatNumber(course.learners)} apprenants)</span>
+            </span>
+            <span class="detail-level">
+              <i class="bi bi-bar-chart"></i> ${levelText}
+            </span>
+            <span class="detail-duration">
+              <i class="bi bi-clock"></i> ${course.duration}h
+            </span>
+          </div>
+        </div>
+        <button class="${buttonClass} large" onclick="handleEnrollment()">
+          <i class="bi bi-play-fill"></i> ${enrollmentStatus}
+        </button>
+      </div>
+    </div>
+
+    <div class="course-detail-body">
+      <section class="detail-section">
+        <h2>À propos de ce cours</h2>
+        <p>${course.description}</p>
+      </section>
+
+      <section class="detail-section">
+        <h2>Contenu du cours</h2>
+        <div class="modules-list">
+          ${course.modules.map((module, index) => `
+            <div class="module-item">
+              <div class="module-number">${index + 1}</div>
+              <div class="module-info">
+                <h4>Module ${index + 1}</h4>
+                <p>${module}</p>
+              </div>
+              <span class="module-duration">~${Math.round(course.duration / course.modules.length)}h</span>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2>Prérequis</h2>
+        <div class="prerequisites-box">
+          <i class="bi bi-info-circle"></i>
+          <p>${course.prerequisites}</p>
+        </div>
+      </section>
+
+      ${reviewsHTML}
+
+      <section class="detail-section enrollment-section">
+        <h2>Prêt à commencer ?</h2>
+        <div class="enrollment-box">
+          <div>
+            <h3>Rejoignez ${formatNumber(course.learners)} apprenants</h3>
+            <p>Accédez immédiatement au cours complet et progressez à votre rythme.</p>
+          </div>
+          <button class="${buttonClass} large" onclick="handleEnrollment()">
+            <i class="bi bi-play-fill"></i> ${enrollmentStatus}
+          </button>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+// Gérer l'inscription
+function handleEnrollment() {
+  alert('Merci ! La redirection vers l\'authentification serait faite ici.');
+  // En production: location.href = 'auth.html';
+}
+
+// Initialisation
+document.addEventListener('DOMContentLoaded', () => {
+  const courseId = getCoursIdFromUrl();
+  const course = getCourse(courseId);
+  
+  if (course) {
+    document.getElementById('courseContent').innerHTML = createCourseDetailContent(course);
+    document.title = `CoMind - ${course.title}`;
+  } else {
+    document.getElementById('courseContent').innerHTML = `
+      <div style="text-align: center; padding: 60px 40px;">
+        <h2>Cours non trouvé</h2>
+        <p>Désolé, le cours demandé n'existe pas.</p>
+        <a href="cours.html" class="btn primary" style="margin-top: 20px;">Retour au catalogue</a>
+      </div>
+    `;
+  }
+});
+</script>
+</body></html>

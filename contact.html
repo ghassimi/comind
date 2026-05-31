@@ -1,0 +1,173 @@
+<!doctype html><html lang="fr">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CoMind - Contact</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css"></head>
+    <body>
+<div class="app page">
+  <header class="header surface"><a class="brand" href="index.html"><img src="assets/comind-logo.png" alt="CoMind"></a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="cours.html" class="nav-link">Cours</a>
+      <a href="diagnostic.html" class="nav-link">Diagnostic</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="contact.html" class="nav-link active">Contact</a>
+      <a href="aide.html" class="nav-link">Aide</a>
+    </nav><div class="actions">
+
+      <a class="btn primary" href="profil.html">Mon profil</a>
+    </div></header>
+  <main class="surface hero contact-container">
+    <div class="contact-wrapper">
+      <div class="contact-form-section">
+        <h1>Nous contacter</h1>
+        <p class="contact-subtitle">Une question ? Un problème ? Nous sommes là pour vous aider. Envoyez-nous un message et nous vous répondrons dans les 24 heures.</p>
+        
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="contact-name">Nom complet *</label>
+            <input type="text" id="contact-name" name="name" placeholder="Votre nom" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Email *</label>
+            <input type="email" id="contact-email" name="email" placeholder="votre@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-subject">Sujet *</label>
+            <select id="contact-subject" name="subject" required>
+              <option value="">-- Sélectionnez un sujet --</option>
+              <option value="support">Support technique</option>
+              <option value="facturation">Question de facturation</option>
+              <option value="contenu">Question sur un cours</option>
+              <option value="formateur">Devenir formateur</option>
+              <option value="partenariat">Partenariat</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Message *</label>
+            <textarea id="contact-message" name="message" placeholder="Décrivez votre message..." rows="6" required></textarea>
+          </div>
+
+          <div class="form-agreement">
+            <label>
+              <input type="checkbox" required>
+              <span>J'accepte les conditions d'utilisation et que CoMind me recontacte à ce sujet</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn primary contact-btn">
+            <i class="bi bi-send"></i> Envoyer le message
+          </button>
+        </form>
+
+        <!-- Message de confirmation -->
+        <div class="contact-success" id="contactSuccess" style="display:none;">
+          <div class="success-content">
+            <div class="success-icon">
+              <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <h2>Message envoyé avec succès !</h2>
+            <p>Merci de nous avoir contactés. Nous avons reçu votre message et notre équipe vous répondra dans les 24 heures à l'adresse email <strong id="successEmail"></strong>.</p>
+            <div class="success-actions">
+              <a href="index.html" class="btn primary">Retour à l'accueil</a>
+              <button class="btn ghost" onclick="resetContactForm()">Envoyer un autre message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-info-section">
+        <h3>Informations de contact</h3>
+        
+        <div class="contact-info-card">
+          <div class="info-icon">
+            <i class="bi bi-envelope-fill"></i>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:support@comind.fr">support@comind.ma</a></p>
+            <small>Réponse en 24h</small>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="info-icon">
+            <i class="bi bi-telephone-fill"></i>
+          </div>
+          <div>
+            <h4>Téléphone</h4>
+            <p><a href="tel:+2125000000">+212 5 00 00 00 00</a></p>
+            <small>Lun-Ven 9h-18h</small>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="info-icon">
+            <i class="bi bi-geo-alt-fill"></i>
+          </div>
+          <div>
+            <h4>Adresse</h4>
+            <p>Mohammedia , Maroc </p>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="info-icon">
+        
+          </div>
+          <div>
+            <h4>Chat en direct</h4>
+            <p>Disponible sur la plateforme</p>
+            <small>Lun-Ven 10h-17h</small>
+          </div>
+        </div>
+
+        <div class="contact-social">
+          <h4>Suivez-nous</h4>
+          <div class="social-links">
+            <a href="#" class="social-link">
+              <i class="bi bi-twitter"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="bi bi-linkedin"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="bi bi-github"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="bi bi-facebook"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const contactForm = document.getElementById('contactForm');
+const contactSuccess = document.getElementById('contactSuccess');
+const successEmail = document.getElementById('successEmail');
+
+contactForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const email = document.getElementById('contact-email').value;
+  successEmail.textContent = email;
+  
+  contactForm.style.display = 'none';
+  contactSuccess.style.display = 'block';
+});
+
+function resetContactForm() {
+  contactForm.reset();
+  contactForm.style.display = 'block';
+  contactSuccess.style.display = 'none';
+}
+</script>
+<script src="auth.js"></script>
+</body></html>

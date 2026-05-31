@@ -1,0 +1,254 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CoMind - Diagnostic</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"><link rel="stylesheet" href="styles.css"></head><body><div class="app page"><header class="header surface"><a class="brand" href="index.html"><img src="assets/comind-logo.png" alt="CoMind"></a><nav class="nav"><a href="index.html" class="nav-link">Accueil</a><a href="cours.html" class="nav-link">Cours</a><a href="diagnostic.html" class="nav-link active">Diagnostic</a><a href="dashboard.html" class="nav-link">Dashboard</a><a href="contact.html" class="nav-link">Contact</a><a href="aide.html" class="nav-link">Aide</a></nav><div class="actions"><a class="btn primary" href="profil.html">Mon profil</a></div></header><main class="surface hero"><header style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px"><a class="brand" href="index.html"><img src="assets/comind-logo.png" alt="CoMind"><div><b>Diagnostic IA · Programmation Web</b><br><span class="tiny">Évaluation initiale de tes compétences</span></div></a><b id="question-counter">Question 1 / 4</b></header><div style="margin:24px 0"><div style="display:flex;justify-content:space-between"><span class="tiny">Progression adaptative</span><b style="color:var(--blue)" id="progress-percent">25%</b></div><div class="progress"><i id="progress-bar" style="width:25%"></i></div></div><div class="diagnostic"><section id="questions-container"></section><section id="results-container" style="display:none;" class="surface"><div style="text-align:center;padding:40px 28px"><h2 style="font-size:48px;color:var(--blue);margin:20px 0">Résultats finaux</h2><div style="background:#effaf6;border:1px solid #b6ead9;border-radius:16px;padding:40px;margin:30px 0"><p style="font-size:18px;color:#535252;margin-bottom:10px">Votre score</p><p style="font-size:72px;font-weight:900;color:#098d73;margin:0" id="final-score">0/0</p></div><p id="score-message" style="font-size:16px;color:var(--text);margin:20px 0"></p><button class="btn primary" onclick="location.href='index.html'" style="margin-top:20px">Retour à l'accueil</button></div></section><aside><div class="panel ai"><b>Assistant IA · en analyse</b><p id="ai-message">Analyse de tes réponses en cours...</p></div><div class="panel"><h3>Compétences détectées</h3><div class="skill"><div class="skill-head"><b>HTML / CSS</b><span id="skill-html">À évaluer</span></div><div class="progress"><i id="skill-html-bar" style="width:0%"></i></div></div><div class="skill warn"><div class="skill-head"><b>JavaScript</b><span id="skill-js">À évaluer</span></div><div class="progress"><i id="skill-js-bar" style="width:0%"></i></div></div></div></aside></div></main></div><script>
+// Base de données des questions
+const questions = [
+  {
+    id: 1,
+    category: 'Débutant · HTML5',
+    categoryColor: '#e8f4ff',
+    categoryTextColor: '#0066cc',
+    title: 'Quel élément HTML5 sémantique est spécifiquement conçu pour englober les liens de navigation principaux d\'un site web ?',
+    type: 'code',
+    code: null,
+    options: ['nav', 'menu', 'header', 'section'],
+    correctAnswer: 0,
+    explanation: 'L\'élément <strong>&lt;nav&gt;</strong> est spécifiquement conçu pour les sections de navigation principale. Les autres éléments ont des usages différents : &lt;menu&gt; pour les menus contextuels, &lt;header&gt; pour les en-têtes, &lt;section&gt; pour les sections génériques.',
+    skill: 'html'
+  },
+  {
+    id: 2,
+    category: 'Débutant · CSS',
+    categoryColor: '#fff5e8',
+    categoryTextColor: '#9c6b00',
+    title: 'Quel symbole est utilisé en CSS comme sélecteur pour cibler tous les éléments dotés d\'une classe spécifique ?',
+    type: 'text',
+    code: null,
+    options: ['L\'arobase (@)', 'L\'astérisque (*)', 'Le symbole dièse (#)', 'Le point (.)'],
+    correctAnswer: 3,
+    explanation: 'Le <strong>point (.)</strong> est utilisé pour cibler les classes en CSS. L\'arobase (@) est pour les règles at, l\'astérisque (*) sélectionne tous les éléments, et le dièse (#) cible les IDs.',
+    skill: 'html'
+  },
+  {
+    id: 3,
+    category: 'Intermédiaire · JavaScript',
+    categoryColor: '#fff5dd',
+    categoryTextColor: '#9c6b00',
+    title: 'Quelle est la caractéristique principale d\'une variable déclarée avec le mot-clé \'const\' en JavaScript ?',
+    type: 'text',
+    code: null,
+    options: [
+      'Sa référence ou sa valeur ne peut pas être réassignée après sa déclaration.',
+      'Elle possède une portée globale, peu importe où elle est définie.',
+      'Elle ne peut stocker que des chaînes de caractères ou des nombres.',
+      'Sa valeur est automatiquement détruite dès la fin de l\'exécution d\'une fonction.'
+    ],
+    correctAnswer: 0,
+    explanation: '<strong>const</strong> crée une variable dont la référence ne peut pas être réassignée. La portée reste bloquée (block scope), elle peut stocker tout type de donnée, et n\'est pas automatiquement détruite.',
+    skill: 'js'
+  },
+  {
+    id: 4,
+    category: 'Intermédiaire · JavaScript',
+    categoryColor: '#fff5dd',
+    categoryTextColor: '#9c6b00',
+    title: 'Que va afficher la console ?',
+    type: 'code',
+    code: 'const numbers = [1, 2, 3, 4, 5];\nconst result = numbers.reduce((acc, n) => acc + n * 2, 10);\nconsole.log(result);',
+    options: ['40', '15', '25', '30'],
+    correctAnswer: 0,
+    explanation: 'L\'accumulateur commence à <strong>10</strong>. Pour chaque nombre du tableau, on ajoute <strong>n × 2</strong> :<br>• 10 + (1×2) = 12<br>• 12 + (2×2) = 16<br>• 16 + (3×2) = 22<br>• 22 + (4×2) = 30<br>• 30 + (5×2) = <strong>40</strong><br><br>La clé est de comprendre la valeur initiale (10) et l\'ordre d\'opération dans l\'accumulateur.',
+    skill: 'js'
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answers = [];
+
+function initializeQuiz() {
+  displayQuestion(0);
+}
+
+function displayQuestion(index) {
+  const container = document.getElementById('questions-container');
+  const q = questions[index];
+  
+  let optionsHTML = '';
+  q.options.forEach((option, i) => {
+    optionsHTML += `<div class="option" data-index="${i}"><span class="radio"></span>${option}</div>`;
+  });
+  
+  let codeHTML = '';
+  if (q.code) {
+    codeHTML = `<pre class="code">${q.code}</pre>`;
+  }
+  
+  container.innerHTML = `
+    <section class="surface question">
+      <span class="badge" style="background:${q.categoryColor};color:${q.categoryTextColor}">${q.category}</span>
+      <h2>${q.title}</h2>
+      ${codeHTML}
+      ${optionsHTML}
+      <div id="explanation-${index}" style="display:none;margin-top:18px;padding:18px;background:#effaf6;border:1px solid #b6ead9;border-radius:12px">
+        <b style="color:#098d73">Explication :</b>
+        <p style="margin:8px 0 0;font-size:14px;color:#535252">${q.explanation}</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:28px">
+        <button class="btn" onclick="previousQuestion()" ${index === 0 ? 'style="visibility:hidden"' : ''}>← Précédent</button>
+        <span class="tiny" id="timer">Temps écoulé · 00:00</span>
+        <button class="btn primary" onclick="validateAnswer(${index})">Valider →</button>
+      </div>
+    </section>
+  `;
+  
+  // Ajouter les event listeners
+  document.querySelectorAll('.option').forEach(option => {
+    option.addEventListener('click', function() {
+      document.querySelectorAll('.option').forEach(o => o.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  
+  // Restaurer la réponse précédente si elle existe
+  if (answers[index] !== undefined) {
+    document.querySelectorAll('.option')[answers[index]].classList.add('active');
+    showExplanation(index);
+  }
+  
+  updateProgress(index);
+}
+
+function validateAnswer(index) {
+  const options = document.querySelectorAll('.option');
+  let selectedIndex = -1;
+  
+  options.forEach((option, i) => {
+    if (option.classList.contains('active')) {
+      selectedIndex = i;
+    }
+  });
+  
+  if (selectedIndex === -1) {
+    alert('Veuillez sélectionner une réponse');
+    return;
+  }
+  
+  const q = questions[index];
+  answers[index] = selectedIndex;
+  
+  if (selectedIndex === q.correctAnswer) {
+    score++;
+    options[selectedIndex].style.borderColor = '#19a47a';
+    options[selectedIndex].style.background = '#effaf6';
+  } else {
+    options[selectedIndex].style.borderColor = '#f05252';
+    options[selectedIndex].style.background = '#ffe5f0';
+    options[q.correctAnswer].style.borderColor = '#19a47a';
+    options[q.correctAnswer].style.background = '#effaf6';
+  }
+  
+  showExplanation(index);
+  
+  // Désactiver les options et le bouton de validation
+  options.forEach(opt => opt.style.pointerEvents = 'none');
+  document.querySelector('.btn.primary').disabled = true;
+  document.querySelector('.btn.primary').style.opacity = '0.6';
+}
+
+function showExplanation(index) {
+  const explanation = document.getElementById(`explanation-${index}`);
+  if (explanation) {
+    explanation.style.display = 'block';
+  }
+}
+
+function nextQuestion() {
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    displayQuestion(currentQuestion);
+  } else {
+    showResults();
+  }
+}
+
+function previousQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    displayQuestion(currentQuestion);
+  }
+}
+
+function updateProgress(index) {
+  const total = questions.length;
+  const percent = Math.round(((index + 1) / total) * 100);
+  document.getElementById('question-counter').textContent = `Question ${index + 1} / ${total}`;
+  document.getElementById('progress-percent').textContent = `${percent}%`;
+  document.getElementById('progress-bar').style.width = `${percent}%`;
+}
+
+function showResults() {
+  document.getElementById('questions-container').style.display = 'none';
+  document.getElementById('results-container').style.display = 'block';
+  
+  const total = questions.length;
+  const percentage = Math.round((score / total) * 100);
+  
+  document.getElementById('final-score').textContent = `${score}/${total}`;
+  
+  let message = '';
+  if (percentage === 100) {
+    message = '🎉 Excellent ! Vous maîtrisez très bien ces concepts !';
+  } else if (percentage >= 75) {
+    message = '👏 Très bonne performance ! Quelques points à consolider.';
+  } else if (percentage >= 50) {
+    message = '💪 Bonne base ! Continuez vos efforts pour progresser.';
+  } else {
+    message = '📚 Continuez l\'apprentissage, vous progresserez !';
+  }
+  
+  document.getElementById('score-message').textContent = message;
+  
+  // Mettre à jour les compétences
+  let htmlScore = 0;
+  let jsScore = 0;
+  let htmlCount = 0;
+  let jsCount = 0;
+  
+  questions.forEach((q, i) => {
+    if (q.skill === 'html') {
+      htmlCount++;
+      if (answers[i] === q.correctAnswer) htmlScore++;
+    } else if (q.skill === 'js') {
+      jsCount++;
+      if (answers[i] === q.correctAnswer) jsScore++;
+    }
+  });
+  
+  const htmlPercent = htmlCount > 0 ? Math.round((htmlScore / htmlCount) * 100) : 0;
+  const jsPercent = jsCount > 0 ? Math.round((jsScore / jsCount) * 100) : 0;
+  
+  document.getElementById('skill-html').textContent = htmlPercent > 0 ? `${htmlPercent}%` : 'À évaluer';
+  document.getElementById('skill-html-bar').style.width = `${htmlPercent}%`;
+  document.getElementById('skill-js').textContent = jsPercent > 0 ? `${jsPercent}%` : 'À évaluer';
+  document.getElementById('skill-js-bar').style.width = `${jsPercent}%`;
+  
+  document.getElementById('ai-message').textContent = 'Diagnostic terminé ! Vos compétences ont été évaluées.';
+}
+
+// Intercepter le bouton "Valider" pour passer à la question suivante
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('btn') && e.target.classList.contains('primary')) {
+    const isLastQuestion = currentQuestion === questions.length - 1;
+    setTimeout(() => {
+      if (isLastQuestion && answers[currentQuestion] !== undefined) {
+        showResults();
+      } else if (answers[currentQuestion] !== undefined) {
+        nextQuestion();
+      }
+    }, 500);
+  }
+});
+
+// Initialiser le quiz
+initializeQuiz();
+</script>
+<script src="auth.js"></script>

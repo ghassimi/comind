@@ -1,0 +1,249 @@
+<!doctype html><html lang="fr">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CoMind UI - HTML</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css"></head>
+    <body>
+<div class="app page">
+  <header class="header surface"><a class="brand" href="index.html"><img src="assets/comind-logo.png" alt="CoMind"></a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link active">Accueil</a>
+      <a href="cours.html" class="nav-link">Cours</a> 
+      <a href="diagnostic.html" class="nav-link">Diagnostic</a>
+
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="aide.html" class="nav-link">Aide</a>
+    </nav><div class="actions">
+      <a class="btn ghost" href="auth.html">Se connecter</a>
+      <a class="btn primary" href="profil.html">Mon profil</a>
+    </div></header>
+  <main class="surface hero">
+    <div class="hero-grid">
+      <section>
+       <h1 >
+            Un coach IA.<br />
+            <span>Tes cours.</span><br />
+            Ta progression.
+          </h1>
+        <p>Co-Mind diagnostique ton niveau, t'accompagne pendant chaque cours et te recommande la suite pour que tu finisses ce que tu commences.</p>
+        <div class="stats-hero">
+          <div class="stat-item"><span class="stat-number">4 280</span><span class="stat-label">apprenants actifs</span></div>
+          <div class="stat-item"><span class="stat-number">156</span><span class="stat-label">cours · 4 domaines</span></div>
+          <div class="stat-item"><span class="stat-number">62%</span><span class="stat-label">complétion vs 15% (moyenne)</span></div>
+        </div></section>
+      <section class="mascot-card"><div class="orb"></div><img src="assets/robot1.png" alt="Robot CoMind" class="robot"></section>
+        
+    </div>
+  
+    <section class="catalogue">
+      <div class="catalogue-header">
+        <div class="catalogue-title-wrapper">
+          <h2>Catalogue</h2>
+          <p>Quatre domaines.</p>
+        </div>
+        <a href="#" class="btn small">Voir tous les cours →</a>
+      </div>
+      <div class="courses-grid">
+        <div class="course-box">
+          <div class="course-icon"><i class="bi bi-code-square"></i></div>
+          <div class="course-count">64 cours</div>
+          <div class="course-title">Programmation</div>
+        </div>
+        <div class="course-box">
+          <div class="course-icon"><i class="bi bi-robot"></i></div>
+          <div class="course-count">38 cours</div>
+          <div class="course-title">Intelligence artificielle</div>
+        </div>
+        <div class="course-box">
+          <div class="course-icon"><i class="bi bi-globe"></i></div>
+          <div class="course-count">22 cours</div>
+          <div class="course-title">Langues étrangères</div>
+        </div>
+        <div class="course-box">
+          <div class="course-icon"><i class="bi bi-palette"></i></div>
+          <div class="course-count">18 cours</div>
+          <div class="course-title">Créatif numérique</div>
+        </div>
+        <div class="course-box">
+          <div class="course-icon"><i class="bi bi-bar-chart-fill"></i></div>
+          <div class="course-count">14 cours</div>
+          <div class="course-title">Data & analyse</div>
+        </div>
+        <div class="course-box">
+          <div class="course-icon"><i class="bi bi-pencil-fill"></i></div>
+          <div class="course-count">12 cours</div>
+          <div class="course-title">Design produit</div>
+        </div>
+      </div>
+    </section>
+    <section class="how-it-works">
+      <div class="how-header">
+        <h2>Comment ça marche</h2>
+        <p>L'IA t'accompagne avant,<br>pendant et après chaque cours.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-title">Avant</div>
+          <div class="step-subtitle">Diagnostic IA</div>
+          <p class="step-description">Un quiz adaptatif évalue ton niveau réel sur le domaine choisi. 10 à 15 questions, 8 minutes, et ton profil de compétences est cartographié.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-title">Pendant</div>
+          <div class="step-subtitle">Tuteur contextuel</div>
+          <p class="step-description">Pendant chaque cours, un tuteur IA répond à tes questions. Il cite le passage exact de la vidéo — pas un chatbot générique.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-title">Après</div>
+          <div class="step-subtitle">Recommandations</div>
+          <p class="step-description">À la fin de chaque module, l'IA propose la prochaine étape avec une justification claire : ce que tu maîtrises, ce qu'il reste.</p>
+        </div>
+      </div>
+    </section>
+    <section class="featured-week">
+      <div class="featured-header">
+        <h2>Sélection de la semaine</h2>
+        <p>Cours populaires</p>
+      </div>
+      <div class="featured-courses">
+        <div class="featured-course-card">
+          <div class="course-category programmation">PROGRAMMATION</div>
+          <h3 class="featured-course-title">React 19 — composants serveur et streaming</h3>
+          <div class="featured-course-meta">
+            <span class="author">par Léa Vasseur</span>
+            <div class="course-details">
+              <span class="duration">12h</span>
+              <span class="level">Intermédiaire</span>
+              <span class="rating">4.8 <i class="bi bi-star-fill"></i></span>
+              <span class="learners">1 284 apprenants</span>
+            </div>
+          </div>
+        </div>
+        <div class="featured-course-card">
+          <div class="course-category ia">IA APPLIQUÉE</div>
+          <h3 class="featured-course-title">Construire un RAG en production avec OpenAI</h3>
+          <div class="featured-course-meta">
+            <span class="author">par Yassine Berrada</span>
+            <div class="course-details">
+              <span class="duration">8h</span>
+              <span class="level">Avancé</span>
+              <span class="rating">4.9 <i class="bi bi-star-fill"></i></span>
+              <span class="learners">892 apprenants</span>
+            </div>
+          </div>
+        </div>
+        <div class="featured-course-card">
+          <div class="course-category langues">LANGUES</div>
+          <h3 class="featured-course-title">Anglais professionnel — réunions et négociation</h3>
+          <div class="featured-course-meta">
+            <span class="author">par Sarah Mitchell</span>
+            <div class="course-details">
+              <span class="duration">16h</span>
+              <span class="level">Tous niveaux</span>
+              <span class="rating">4.7 <i class="bi bi-star-fill"></i></span>
+              <span class="learners">2 106 apprenants</span>
+            </div>
+          </div>
+        </div>
+        <div class="featured-course-card">
+          <div class="course-category data">DATA</div>
+          <h3 class="featured-course-title">SQL pour les analystes — du SELECT au CTE</h3>
+          <div class="featured-course-meta">
+            <span class="author">par Mohamed Lahlou</span>
+            <div class="course-details">
+              <span class="duration">10h</span>
+              <span class="level">Débutant</span>
+              <span class="rating">4.8 <i class="bi bi-star-fill"></i></span>
+              <span class="learners">1 567 apprenants</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="instructors">
+      <div class="instructors-header">
+        <h2>Ils enseignent sur Co-Mind</h2>
+        <p>Formateurs reconnus</p>
+        <a href="#" class="btn small">Découvrir tous les formateurs →</a>
+      </div>
+      <div class="instructors-grid">
+        <div class="instructor-card">
+          <div class="instructor-avatar">LV</div>
+          <h3 class="instructor-name">Léa Vasseur</h3>
+          <p class="instructor-bio">Ex-Stripe — frontend systems</p>
+          <div class="instructor-courses">6 cours publiés</div>
+        </div>
+        <div class="instructor-card">
+          <div class="instructor-avatar">YB</div>
+          <h3 class="instructor-name">Yassine Berrada</h3>
+          <p class="instructor-bio">ML Engineer — Hugging Face</p>
+          <div class="instructor-courses">4 cours publiés</div>
+        </div>
+        <div class="instructor-card">
+          <div class="instructor-avatar">SM</div>
+          <h3 class="instructor-name">Sarah Mitchell</h3>
+          <p class="instructor-bio">Coach en communication pro</p>
+          <div class="instructor-courses">9 cours publiés</div>
+        </div>
+        <div class="instructor-card">
+          <div class="instructor-avatar">ML</div>
+          <h3 class="instructor-name">Mohamed Lahlou</h3>
+          <p class="instructor-bio">Data lead — OCP Group</p>
+          <div class="instructor-courses">5 cours publiés</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="CoMind" class="footer-logo">
+        <p>Plateforme d'e-learning où l'apprenant n'est jamais seul.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#">Diagnostic IA</a></li>
+          <li><a href="#">Catalogue</a></li>
+          <li><a href="#">Pour les pros</a></li>
+          <li><a href="#">Tarifs</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Formateurs</h4>
+        <ul>
+          <li><a href="#">Devenir formateur</a></li>
+          <li><a href="#">Conditions</a></li>
+          <li><a href="#">Studio de cours</a></li>
+          <li><a href="#">Ressources</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Aide</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Glossaire</a></li>
+          <li><a href="#">Aide</a></li>
+          <li><a href="#">Statut</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="#">À propos</a></li>
+          <li><a href="#">Carrières</a></li>
+          <li><a href="#">Mentions légales</a></li>
+          <li><a href="#">Confidentialité</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Co-Mind — PFE Chaimaa · ENSAD</p>
+      <p>version 1.0.0 — beta</p>
+    </div>
+  </footer>
+</div>
+<script src="auth.js"></script>
+</body></html>

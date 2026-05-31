@@ -1,0 +1,186 @@
+<!doctype html><html lang="fr">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CoMind - Authentification</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css"></head>
+    <body>
+<div class="app page">
+  <header class="header surface"><a class="brand" href="index.html"><img src="assets/comind-logo.png" alt="CoMind"></a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="cours.html" class="nav-link">Cours</a>
+      <a href="diagnostic.html" class="nav-link">Diagnostic</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="aide.html" class="nav-link">Aide</a>
+    </nav><div class="actions">
+   
+      <a class="btn primary" href="profil.html">Mon profil</a>
+    </div></header>
+  <main class="surface hero auth-container">
+    <div class="auth-wrapper">
+      <div class="auth-form-container">
+        <div class="auth-toggle">
+          <button class="auth-tab active" data-tab="connexion">
+            <span>Connexion</span>
+          </button>
+          <button class="auth-tab" data-tab="inscription">
+            <span>Inscription</span>
+          </button>
+        </div>
+
+        <!-- Formulaire de connexion -->
+        <form class="auth-form active" id="connexion">
+          <h2>Se connecter</h2>
+          <p class="auth-subtitle">Accédez à votre compte CoMind</p>
+          
+          <div class="form-group">
+            <label for="email-connexion">Email</label>
+            <input type="email" id="email-connexion" placeholder="votre@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password-connexion">Mot de passe</label>
+            <input type="password" id="password-connexion" placeholder="••••••••" required>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox">
+              <span>Se souvenir de moi</span>
+            </label>
+            <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+          </div>
+
+          <button type="submit" class="btn primary auth-btn">Se connecter</button>
+
+          <div class="auth-divider">
+            <span>ou</span>
+          </div>
+
+          <button type="button" class="btn auth-social">
+            <i class="bi bi-google"></i> Continuer avec Google
+          </button>
+          <button type="button" class="btn auth-social">
+            <i class="bi bi-github"></i> Continuer avec GitHub
+          </button>
+        </form>
+
+        <!-- Formulaire d'inscription -->
+        <form class="auth-form" id="inscription">
+          <h2>Créer un compte</h2>
+          <p class="auth-subtitle">Rejoignez CoMind et commencez à apprendre</p>
+          
+          <div class="form-group">
+            <label for="prenom-inscription">Prénom</label>
+            <input type="text" id="prenom-inscription" placeholder="Votre prénom" required>
+          </div>
+
+          <div class="form-group">
+            <label for="nom-inscription">Nom</label>
+            <input type="text" id="nom-inscription" placeholder="Votre nom" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email-inscription">Email</label>
+            <input type="email" id="email-inscription" placeholder="votre@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password-inscription">Mot de passe</label>
+            <input type="password" id="password-inscription" placeholder="••••••••" required>
+            <small class="password-hint">Minimum 6 caractères</small>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-password-inscription">Confirmer le mot de passe</label>
+            <input type="password" id="confirm-password-inscription" placeholder="••••••••" required>
+          </div>
+
+          <div class="profile-type">
+            <label>Je suis :</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" id="role-apprenant" name="role" value="apprenant" checked>
+                <span class="radio-label">Apprenant</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" id="role-formateur" name="role" value="formateur">
+                <span class="radio-label">Formateur</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn primary auth-btn">Créer un compte</button>
+
+          <div class="auth-divider">
+            <span>ou</span>
+          </div>
+
+          <button type="button" class="btn auth-social">
+            <i class="bi bi-google"></i> S'inscrire avec Google
+          </button>
+          <button type="button" class="btn auth-social">
+            <i class="bi bi-github"></i> S'inscrire avec GitHub
+          </button>
+        </form>
+      </div>
+
+      <div class="auth-benefits">
+        <h3>Pourquoi rejoindre CoMind ?</h3>
+        <ul class="benefits-list">
+          <li>
+            <div class="benefit-icon">✓</div>
+            <div>
+              <strong>Diagnostic IA personnalisé</strong>
+              <p>Évaluation adaptative de ton niveau réel</p>
+            </div>
+          </li>
+          <li>
+            <div class="benefit-icon">✓</div>
+            <div>
+              <strong>Tuteur IA contextuel</strong>
+              <p>Réponses immédiates sur le contenu du cours</p>
+            </div>
+          </li>
+          <li>
+            <div class="benefit-icon">✓</div>
+            <div>
+              <strong>Recommandations intelligentes</strong>
+              <p>Parcours adapté à ta progression</p>
+            </div>
+          </li>
+          <li>
+            <div class="benefit-icon">✓</div>
+            <div>
+              <strong>Certificats valorisants</strong>
+              <p>Reconnais tes compétences acquises</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="auth.js"></script>
+<script>
+// Gestion des onglets d'authentification
+const tabs = document.querySelectorAll('.auth-tab');
+const forms = document.querySelectorAll('.auth-form');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const tabName = tab.dataset.tab;
+    
+    // Désactiver tous les onglets et formulaires
+    tabs.forEach(t => t.classList.remove('active'));
+    forms.forEach(f => f.classList.remove('active'));
+    
+    // Activer l'onglet et formulaire cliqué
+    tab.classList.add('active');
+    document.getElementById(tabName).classList.add('active');
+  });
+});
+</script>
+</body></html>

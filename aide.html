@@ -1,0 +1,372 @@
+<!doctype html><html lang="fr">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CoMind - Aide</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css"></head>
+    <body>
+<div class="app page">
+  <header class="header surface"><a class="brand" href="index.html"><img src="assets/comind-logo.png" alt="CoMind"></a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="cours.html" class="nav-link">Cours</a>
+      <a href="diagnostic.html" class="nav-link">Diagnostic</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="aide.html" class="nav-link active">Aide</a>
+    </nav><div class="actions">
+
+      <a class="btn primary" href="profil.html">Mon profil</a>
+    </div></header>
+  <main class="surface hero aide-container">
+    <div class="aide-header">
+      <h1>Centre d'aide CoMind</h1>
+      <p>Trouvez des réponses à vos questions ou contactez notre équipe de support</p>
+    </div>
+
+    <!-- Barre de recherche -->
+    <div class="aide-search-section">
+      <div class="search-wrapper">
+        <i class="bi bi-search"></i>
+        <input type="text" id="faqSearch" placeholder="Rechercher une question..." class="aide-search-input">
+        <small id="searchResults" class="search-results"></small>
+      </div>
+    </div>
+
+    <!-- Catégories -->
+    <div class="aide-categories">
+      <button class="category-btn active" data-category="all">
+        <i class="bi bi-list"></i>
+        Tous
+      </button>
+      <button class="category-btn" data-category="getting-started">
+        <i class="bi bi-play-circle"></i>
+        Démarrage
+      </button>
+      <button class="category-btn" data-category="courses">
+        <i class="bi bi-book"></i>
+        Cours
+      </button>
+      <button class="category-btn" data-category="account">
+        <i class="bi bi-person"></i>
+        Compte
+      </button>
+      <button class="category-btn" data-category="payment">
+        <i class="bi bi-credit-card"></i>
+        Facturation
+      </button>
+      <button class="category-btn" data-category="technical">
+        <i class="bi bi-gear"></i>
+        Technique
+      </button>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="faq-section">
+      <div class="faq-container">
+        <!-- Démarrage -->
+        <div class="faq-category" data-category="getting-started">
+          <h2 class="category-title">
+            <i class="bi bi-play-circle"></i>
+            Démarrage
+          </h2>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Comment créer un compte CoMind ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Pour créer un compte CoMind, cliquez sur le bouton "Se connecter" en haut à droite, puis sélectionnez "Créer un compte". Remplissez vos informations (nom, email, mot de passe) et choisissez si vous êtes apprenant ou formateur. Confirmez votre adresse email et le tour est joué !</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Quel est le diagnostic IA et pourquoi l'utiliser ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Le diagnostic IA est un quiz adaptatif qui évalue votre niveau réel dans un domaine choisi. Il pose des questions qui s'ajustent à vos réponses pour créer un profil personnalisé de vos compétences. Cela aide CoMind à recommander les cours les plus adaptés à votre niveau.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Comment naviguer dans les cours ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Une fois inscrit, accédez au Dashboard où vous verrez vos cours en cours et recommandés. Cliquez sur "Reprendre" ou "Commencer" pour accéder au lecteur de cours. Le tuteur IA est disponible sur le côté droit pour répondre à vos questions.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cours -->
+        <div class="faq-category" data-category="courses">
+          <h2 class="category-title">
+            <i class="bi bi-book"></i>
+            Cours
+          </h2>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Comment fonctionne le tuteur IA pendant le cours ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Le tuteur IA est contextuel et connaît le contenu exact du cours que vous suivez. Vous pouvez poser des questions à tout moment, et le tuteur répondra en citant le passage exact de la vidéo qui répond à votre question. C'est différent d'un chatbot générique car il a accès au contexte de votre cours.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Puis-je télécharger les ressources du cours ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Oui ! Chaque cours inclut des ressources téléchargeables comme des notes, des fichiers d'exercice et des slides. Vous les trouverez dans l'onglet "Ressources" du lecteur de cours. Certaines ressources peuvent nécessiter que vous ayez un abonnement premium.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Comment obtenir un certificat après un cours ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Une fois que vous avez complété 100% du cours et réussi l'évaluation finale, vous recevrez automatiquement un certificat. Vous pouvez le télécharger depuis votre profil, section "Certificats obtenus". Le certificat inclut votre nom, le nom du cours et la date d'obtention.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Puis-je réinitialiser ma progression dans un cours ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Oui, vous pouvez réinitialiser votre progression. Allez dans les paramètres du cours et cliquez sur "Réinitialiser la progression". Cela effacera toute votre progression et votre certificat pour ce cours. Utilisez cette option avec prudence !</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compte -->
+        <div class="faq-category" data-category="account">
+          <h2 class="category-title">
+            <i class="bi bi-person"></i>
+            Compte
+          </h2>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Comment modifier mon profil ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Cliquez sur "Mon profil" en haut à droite, puis sur le bouton "Éditer le profil". Vous pouvez modifier votre photo, votre nom, votre bio et vos préférences de notification. N'oubliez pas de sauvegarder vos modifications !</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Comment changer mon mot de passe ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Allez dans votre profil, section "Paramètres". Cliquez sur "Sécurité" puis "Changer le mot de passe". Entrez votre mot de passe actuel, puis votre nouveau mot de passe deux fois pour confirmer.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Comment me connecter avec Google ou GitHub ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Sur la page de connexion ou d'inscription, cliquez sur le bouton "Continuer avec Google" ou "Continuer avec GitHub". Autorisez CoMind à accéder à vos informations de base et voilà ! Votre compte est créé ou vous êtes connecté.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Comment supprimer mon compte ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Pour supprimer votre compte, allez dans "Paramètres" > "Confidentialité" > "Supprimer mon compte". Attention : cette action est irréversible et toutes vos données seront supprimées. Nous vous demandons de confirmer votre demande par email.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Facturation -->
+        <div class="faq-category" data-category="payment">
+          <h2 class="category-title">
+            <i class="bi bi-credit-card"></i>
+            Facturation
+          </h2>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>CoMind est-il gratuit ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>CoMind propose un accès gratuit aux cours de base avec le tuteur IA standard. Cependant, certains cours premium et fonctionnalités avancées nécessitent un abonnement payant. Consultez la page "Tarifs" pour voir les différents plans disponibles.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Quels sont les moyens de paiement acceptés ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Nous acceptons les cartes de crédit (Visa, Mastercard, American Express), PayPal et les virements bancaires. Tous les paiements sont sécurisés avec le chiffrement SSL et traités via des prestataires de confiance.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Puis-je annuler mon abonnement ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Oui, vous pouvez annuler votre abonnement à tout moment. Allez dans "Paramètres" > "Abonnement" > "Annuler mon abonnement". Vous aurez accès jusqu'à la fin de votre période de facturation actuelle.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Y a-t-il une garantie de remboursement ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Oui, nous offrons une garantie de 30 jours satisfait ou remboursé. Si vous n'êtes pas satisfait, contactez notre support et demandez un remboursement complet dans les 30 jours suivant votre achat.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technique -->
+        <div class="faq-category" data-category="technical">
+          <h2 class="category-title">
+            <i class="bi bi-gear"></i>
+            Technique
+          </h2>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Quels navigateurs sont supportés ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>CoMind fonctionne sur tous les navigateurs modernes : Chrome, Firefox, Safari, Edge et Opera. Nous recommandons la dernière version pour la meilleure expérience. Si vous rencontrez des problèmes, essayez de vider votre cache ou d'utiliser un navigateur différent.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>CoMind fonctionne-t-il sur mobile ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Oui, CoMind est complètement responsive et fonctionne sur tous les appareils mobiles (smartphones et tablettes). Nous recommandons une connexion internet stable pour une meilleure expérience vidéo.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Les vidéos de cours peuvent-elles être téléchargées ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Non, les vidéos ne peuvent pas être téléchargées pour des raisons de droits d'auteur. Cependant, vous pouvez les regarder offline en utilisant la fonction de mise en cache de votre navigateur ou via notre application mobile (disponible bientôt).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Comment signaler un bug ou une erreur ?</span>
+              <i class="bi bi-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Si vous rencontrez un bug, utilisez le formulaire "Signaler un problème" dans l'onglet Aide, ou contactez notre support technique. Décrivez le problème en détail, incluez votre navigateur, votre système d'exploitation et les étapes pour reproduire le bug.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+<script>
+// Gestion de la recherche FAQ
+const faqSearch = document.getElementById('faqSearch');
+const faqItems = document.querySelectorAll('.faq-item');
+const searchResults = document.getElementById('searchResults');
+
+faqSearch.addEventListener('input', function() {
+  const searchTerm = this.value.toLowerCase();
+  let visibleCount = 0;
+
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+    const answer = item.querySelector('.faq-answer p').textContent.toLowerCase();
+    
+    if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+      item.style.display = 'block';
+      visibleCount++;
+    } else {
+      item.style.display = 'none';
+    }
+  });
+
+  if (searchTerm) {
+    searchResults.textContent = visibleCount > 0 ? `${visibleCount} résultat(s) trouvé(s)` : 'Aucun résultat';
+  } else {
+    searchResults.textContent = '';
+  }
+});
+
+// Gestion des catégories
+const categoryBtns = document.querySelectorAll('.category-btn');
+const faqCategories = document.querySelectorAll('.faq-category');
+
+categoryBtns.forEach(btn => {
+  btn.addEventListener('click', function() {
+    const selectedCategory = this.dataset.category;
+    
+    categoryBtns.forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    
+    faqCategories.forEach(category => {
+      if (selectedCategory === 'all') {
+        category.style.display = 'block';
+      } else {
+        category.style.display = category.dataset.category === selectedCategory ? 'block' : 'none';
+      }
+    });
+    
+    faqSearch.value = '';
+    searchResults.textContent = '';
+  });
+});
+
+// Gestion de l'accordéon FAQ
+const faqQuestions = document.querySelectorAll('.faq-question');
+
+faqQuestions.forEach(question => {
+  question.addEventListener('click', function() {
+    const item = this.parentElement;
+    const isActive = item.classList.contains('active');
+    
+    // Fermer tous les autres
+    faqItems.forEach(q => q.classList.remove('active'));
+    
+    // Ouvrir/fermer celui-ci
+    if (!isActive) {
+      item.classList.add('active');
+    }
+  });
+});
+</script>
+<script src="auth.js"></script>
+</body></html>

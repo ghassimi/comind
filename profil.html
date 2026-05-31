@@ -1,0 +1,408 @@
+<!doctype html><html lang="fr">
+  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CoMind - Profil</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css"></head>
+    <body>
+<div class="app page">
+  <header class="header surface"><a class="brand" href="index.html"><img src="assets/comind-logo.png" alt="CoMind"></a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Accueil</a>
+      <a href="cours.html" class="nav-link">Cours</a>
+      <a href="diagnostic.html" class="nav-link">Diagnostic</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+      <a href="aide.html" class="nav-link">Aide</a>
+    </nav><div class="actions">
+      <a class="btn ghost" href="index.html">Accueil</a>
+      <a class="btn primary" href="auth.html">Se connecter</a>
+    </div></header>
+  <main class="surface hero">
+    <!-- Sélecteur de type de profil -->
+    <div class="profile-selector">
+      <button class="profile-toggle active" data-profile="apprenant">
+        <i class="bi bi-person"></i>
+        <span>Profil Apprenant</span>
+      </button>
+      <button class="profile-toggle" data-profile="formateur">
+        <i class="bi bi-mortarboard"></i>
+        <span>Profil Formateur</span>
+      </button>
+    </div>
+
+    <!-- Profil Apprenant -->
+    <div class="profile-content active" id="apprenant">
+      <div class="profile-header">
+        <div class="profile-avatar">
+          <img src="assets/comind-logo.png" alt="Avatar" class="avatar-img">
+          <button class="avatar-edit">
+            <i class="bi bi-pencil"></i>
+          </button>
+        </div>
+        <div class="profile-info">
+          <h1>Riad Chaymae</h1>
+          <p class="profile-role">Apprenant</p>
+          <p class="profile-description">Passionnée par le développement web et l'IA • Rejointe le 15 janvier 2024</p>
+          <div class="profile-stats">
+            <div class="stat-item">
+              <span class="stat-value">38h</span>
+              <span class="stat-label">Heures apprises</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">6</span>
+              <span class="stat-label">Cours complétés</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">12</span>
+              <span class="stat-label">Certificats</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">82%</span>
+              <span class="stat-label">Score moyen</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn primary">Éditer le profil</button>
+      </div>
+
+      <div class="profile-sections">
+        <!-- Cours en cours -->
+        <section class="profile-section">
+          <div class="section-header">
+            <h2>Cours en cours</h2>
+            <a href="#" class="btn small">Voir tous →</a>
+          </div>
+          <div class="courses-list">
+            <div class="course-row">
+              <div class="course-info">
+                <div class="course-icon" style="background:linear-gradient(135deg,var(--lav),#fff)">⚛</div>
+                <div>
+                  <h3>React 19 — composants serveur</h3>
+                  <p class="course-meta">Léa Vasseur • 12h</p>
+                </div>
+              </div>
+              <div class="course-progress">
+                <div class="progress"><i style="width:64%"></i></div>
+                <span class="progress-text">64%</span>
+              </div>
+              <a href="#" class="btn small">Continuer</a>
+            </div>
+
+            <div class="course-row">
+              <div class="course-info">
+                <div class="course-icon mint">AI</div>
+                <div>
+                  <h3>Prompt engineering pratique</h3>
+                  <p class="course-meta">Yassine Berrada • 8h</p>
+                </div>
+              </div>
+              <div class="course-progress">
+                <div class="progress"><i style="width:40%;background:#22a77c"></i></div>
+                <span class="progress-text">40%</span>
+              </div>
+              <a href="#" class="btn small">Continuer</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cours complétés -->
+        <section class="profile-section">
+          <div class="section-header">
+            <h2>Cours complétés</h2>
+            <a href="#" class="btn small">Voir tous →</a>
+          </div>
+          <div class="courses-grid">
+            <div class="course-card-profile">
+              <div class="course-badge">✓ Complété</div>
+              <h3>HTML/CSS Fondamentaux</h3>
+              <p class="course-meta">Sara El Mansouri • 16h</p>
+              <div class="certificate-badge">
+                <i class="bi bi-award"></i>
+                Certificat obtenu
+              </div>
+            </div>
+
+            <div class="course-card-profile">
+              <div class="course-badge">✓ Complété</div>
+              <h3>JavaScript Essentials</h3>
+              <p class="course-meta">Karim Hassan • 20h</p>
+              <div class="certificate-badge">
+                <i class="bi bi-award"></i>
+                Certificat obtenu
+              </div>
+            </div>
+
+            <div class="course-card-profile">
+              <div class="course-badge">✓ Complété</div>
+              <h3>Python pour débutants</h3>
+              <p class="course-meta">Nadia Tahiri • 18h</p>
+              <div class="certificate-badge">
+                <i class="bi bi-award"></i>
+                Certificat obtenu
+              </div>
+            </div>
+
+            <div class="course-card-profile">
+              <div class="course-badge">✓ Complété</div>
+              <h3>Intro à la Data Science</h3>
+              <p class="course-meta">Mohamed Lahlou • 14h</p>
+              <div class="certificate-badge">
+                <i class="bi bi-award"></i>
+                Certificat obtenu
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Certificats -->
+        <section class="profile-section">
+          <div class="section-header">
+            <h2>Certificats obtenus</h2>
+            <a href="#" class="btn small">Télécharger tout</a>
+          </div>
+          <div class="certificates-grid">
+            <div class="certificate-item">
+              <div class="certificate-preview">
+                <i class="bi bi-file-pdf"></i>
+              </div>
+              <h3>React 19 - Composants Serveur</h3>
+              <p class="cert-date">Obtenu le 15 mars 2024</p>
+              <button class="btn small">Télécharger</button>
+            </div>
+
+            <div class="certificate-item">
+              <div class="certificate-preview">
+                <i class="bi bi-file-pdf"></i>
+              </div>
+              <h3>JavaScript Avancé</h3>
+              <p class="cert-date">Obtenu le 20 février 2024</p>
+              <button class="btn small">Télécharger</button>
+            </div>
+
+            <div class="certificate-item">
+              <div class="certificate-preview">
+                <i class="bi bi-file-pdf"></i>
+              </div>
+              <h3>Python Fondamentaux</h3>
+              <p class="cert-date">Obtenu le 10 janvier 2024</p>
+              <button class="btn small">Télécharger</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Profil Formateur -->
+    <div class="profile-content" id="formateur">
+      <div class="profile-header">
+        <div class="profile-avatar">
+          <img src="assets/formateur.jpeg" alt="Avatar" class="avatar-img">
+          <button class="avatar-edit">
+            <i class="bi bi-pencil"></i>
+          </button>
+        </div>
+        <div class="profile-info">
+          <h1>Riad Mohammed</h1>
+          <p class="profile-role">Formateur</p>
+          <p class="profile-description">Ex-Stripe • Spécialisée en frontend systems • Membre depuis 2023</p>
+          <div class="profile-stats">
+            <div class="stat-item">
+              <span class="stat-value">6</span>
+              <span class="stat-label">Cours publiés</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">2.4K</span>
+              <span class="stat-label">Apprenants</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">4.8/5</span>
+              <span class="stat-label">Note moyenne</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">18.2K</span>
+              <span class="stat-label">Heures enseignées</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-sections">
+        <!-- Cours actifs -->
+        <section class="profile-section">
+          <div class="section-header">
+            <h2>Mes cours</h2>
+            <a href="#" class="btn small">Créer un cours</a>
+          </div>
+          <div class="courses-list">
+            <div class="course-teacher-row">
+              <div class="course-info">
+                <div class="course-icon" style="background:linear-gradient(135deg,var(--lav),#fff)">⚛</div>
+                <div>
+                  <h3>React 19 — composants serveur et streaming</h3>
+                  <p class="course-meta">12h • 284 apprenants • Publié</p>
+                </div>
+              </div>
+              <div class="course-actions">
+                <button class="btn small ghost">Modifier</button>
+                <button class="btn small ghost">Statistiques</button>
+              </div>
+            </div>
+
+            <div class="course-teacher-row">
+              <div class="course-info">
+                <div class="course-icon" style="background:linear-gradient(135deg,var(--lav),#fff)">JS</div>
+                <div>
+                  <h3>JavaScript Avancé — Async et Performance</h3>
+                  <p class="course-meta">16h • 156 apprenants • Publié</p>
+                </div>
+              </div>
+              <div class="course-actions">
+                <button class="btn small ghost">Modifier</button>
+                <button class="btn small ghost">Statistiques</button>
+              </div>
+            </div>
+
+            <div class="course-teacher-row">
+              <div class="course-info">
+                <div class="course-icon yellow">+</div>
+                <div>
+                  <h3>Nouveau cours (Brouillon)</h3>
+                  <p class="course-meta">Création en cours • 0 apprenants • Brouillon</p>
+                </div>
+              </div>
+              <div class="course-actions">
+                <button class="btn small">Continuer l'édition</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Statistiques d'audience -->
+        <section class="profile-section">
+          <div class="section-header">
+            <h2>Statistiques d'audience</h2>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-header">
+                <h3>Apprenants actifs ce mois</h3>
+                <p class="stat-trend">↑ +24%</p>
+              </div>
+              <p class="stat-big">1,842</p>
+              <p class="stat-small">vs 1,485 le mois dernier</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-header">
+                <h3>Taux de complétion moyen</h3>
+                <p class="stat-trend">↑ +5%</p>
+              </div>
+              <p class="stat-big">67%</p>
+              <p class="stat-small">Moyenne industrie: 42%</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-header">
+                <h3>Temps moyen par leçon</h3>
+              </div>
+              <p class="stat-big">8m 24s</p>
+              <p class="stat-small">Engagement optimal</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-header">
+                <h3>Évaluation moyenne</h3>
+              </div>
+              <p class="stat-big">4.8/5</p>
+              <p class="stat-small">Basée sur 127 avis</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Outils de gestion -->
+        <section class="profile-section">
+          <div class="section-header">
+            <h2>Outils de gestion</h2>
+          </div>
+          <div class="tools-grid">
+            <div class="tool-card">
+              <div class="tool-icon">
+                <i class="bi bi-bar-chart-fill"></i>
+              </div>
+              <h3>Tableau de bord analytique</h3>
+              <p>Suivez en détail les performances de vos cours en temps réel</p>
+              <a href="#" class="btn small">Accéder</a>
+            </div>
+
+            <div class="tool-card">
+              <div class="tool-icon">
+                <i class="bi bi-file-earmark-text-fill"></i>
+              </div>
+              <h3>Gestion du contenu</h3>
+              <p>Créez, modifiez et organisez vos leçons et ressources</p>
+              <a href="#" class="btn small">Accéder</a>
+            </div>
+
+            <div class="tool-card">
+              <div class="tool-icon">
+                <i class="bi bi-people-fill"></i>
+              </div>
+              <h3>Gestion des apprenants</h3>
+              <p>Consultez les listes d'apprenants et leur progression</p>
+              <a href="#" class="btn small">Accéder</a>
+            </div>
+
+            <div class="tool-card">
+              <div class="tool-icon">
+                <i class="bi bi-chat-dots-fill"></i>
+              </div>
+              <h3>Messages et support</h3>
+              <p>Communiquez directement avec vos apprenants</p>
+              <a href="#" class="btn small">Accéder</a>
+            </div>
+
+            <div class="tool-card">
+              <div class="tool-icon">
+                <i class="bi bi-credit-card-2-front-fill"></i>
+              </div>
+              <h3>Revenus et paiements</h3>
+              <p>Consultez vos revenus et gérez les paiements</p>
+              <a href="#" class="btn small">Accéder</a>
+            </div>
+
+            <div class="tool-card">
+              <div class="tool-icon">
+                <i class="bi bi-gear-fill"></i>
+              </div>
+              <h3>Paramètres</h3>
+              <p>Configurez votre profil formateur et vos préférences</p>
+              <a href="#" class="btn small">Accéder</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+// Gestion des profils
+const toggles = document.querySelectorAll('.profile-toggle');
+const contents = document.querySelectorAll('.profile-content');
+
+toggles.forEach(toggle => {
+  toggle.addEventListener('click', () => {
+    const profileType = toggle.dataset.profile;
+    
+    // Désactiver tous les boutons et contenus
+    toggles.forEach(t => t.classList.remove('active'));
+    contents.forEach(c => c.classList.remove('active'));
+    
+    // Activer le bouton et contenu cliqué
+    toggle.classList.add('active');
+    document.getElementById(profileType).classList.add('active');
+  });
+});
+</script>
+<script src="auth.js"></script>
+</body></html>
